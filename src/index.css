@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --apex-bg: #0b0d12;
+  --apex-card: #141821;
+  --apex-red: #e11d48;
+  --apex-gold: #d4af37;
+  --apex-text: #f1f5f9;
+  --apex-muted: #94a3b8;
+  --apex-border: rgba(212, 175, 55, 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--apex-bg);
+  color: var(--apex-text);
+  font-family: 'Be Vietnam Pro', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--apex-red);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0d12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2533;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2b3346;
+}
+
+@layer components {
+  .apex-card {
+    background-color: var(--apex-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.85);
+    transition:
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  .apex-card:hover {
+    border-color: var(--apex-border);
+    box-shadow: 0 24px 50px -24px rgba(225, 29, 72, 0.35);
+  }
+
+  .apex-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background-image: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+    padding: 0.875rem 1.75rem;
+    font-weight: 600;
+    color: #ffffff;
+    box-shadow: 0 14px 30px -14px rgba(225, 29, 72, 0.75);
+    transition:
+      transform 200ms ease,
+      filter 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .apex-btn-primary:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+  }
+
+  .apex-btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .apex-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    background-color: rgba(20, 24, 33, 0.6);
+    padding: 0.875rem 1.75rem;
+    font-weight: 600;
+    color: var(--apex-gold);
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease,
+      transform 200ms ease;
+  }
+
+  .apex-btn-ghost:hover {
+    background-color: rgba(212, 175, 55, 0.12);
+    border-color: var(--apex-gold);
+    transform: translateY(-2px);
+  }
+
+  .apex-gold-text {
+    background-image: linear-gradient(120deg, #f6e7a8 0%, #d4af37 45%, #a8842a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* ===== Keyframes hiệu ứng (0 thư viện nặng: chỉ opacity + transform) ===== */
+@keyframes apex-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes apex-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes apex-slide-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-32px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes apex-slide-right {
+  from {
+    opacity: 0;
+    transform: translate3d(32px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes apex-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes apex-shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes apex-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes apex-pulse-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* ===== Lớp tiện ích cho Scroll Reveal ===== */
+.apex-reveal {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.apex-reveal.apex-visible {
+  animation: apex-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.apex-reveal-fade.apex-visible {
+  animation: apex-fade-in 700ms ease forwards;
+}
+
+.apex-reveal-left.apex-visible {
+  animation: apex-slide-left 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.apex-reveal-right.apex-visible {
+  animation: apex-slide-right 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.apex-reveal-zoom.apex-visible {
+  animation: apex-zoom-in 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.apex-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.apex-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%);
+  animation: apex-shimmer 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.apex-float {
+  animation: apex-float 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .apex-reveal,
+  .apex-reveal-fade,
+  .apex-reveal-left,
+  .apex-reveal-right,
+  .apex-reveal-zoom {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .apex-shimmer::after,
+  .apex-float {
+    animation: none !important;
+  }
+}

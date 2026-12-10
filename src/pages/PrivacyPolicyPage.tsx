@@ -1,0 +1,6 @@
+import SeoHead from '../components/SeoHead';
+import { brandConfig } from '../lib/brandConfig';
+
+export default function PrivacyPolicyPage() {
+  return <main className="policy-page"><SeoHead title="Chính sách bảo mật | APEX Auto Detailing Studio" description="Chính sách bảo mật thông tin khách hàng của APEX Auto Detailing Studio." canonicalPath="/chinh-sach-bao-mat" /><a href="/" className="back-link">← Về trang chủ</a><p className="eyebrow">APEX AUTO DETAILING STUDIO</p><h1>Chính sách bảo mật</h1><p>Cập nhật: 10/12/2026</p><section><h2>1. Thông tin chúng tôi thu thập</h2><p>Khi bạn đặt lịch, APEX có thể thu thập họ tên, số điện thoại, dịch vụ quan tâm, thời gian mong muốn và ghi chú về xe để phục vụ yêu cầu của bạn.</p></section><section><h2>2. Mục đích sử dụng</h2><p>Thông tin được dùng để xác nhận lịch hẹn, tư vấn dịch vụ, chăm sóc khách hàng và cải thiện chất lượng trải nghiệm tại studio.</p></section><section><h2>3. Bảo vệ thông tin</h2><p>APEX áp dụng biện pháp hợp lý để bảo vệ dữ liệu cá nhân và không bán hoặc chia sẻ thông tin của bạn cho bên thứ ba vì mục đích tiếp thị độc lập.</p></section><section><h2>4. Liên hệ</h2><p>Để yêu cầu truy cập, chỉnh sửa hoặc xóa thông tin, vui lòng liên hệ {brandConfig.email} hoặc {brandConfig.phone}.</p></section></main>;
+}
